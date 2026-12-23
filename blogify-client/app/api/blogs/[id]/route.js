@@ -1,5 +1,5 @@
 ﻿import { deleteBlog, fetchBlogById, updateBlog } from "@/lib/blog-api";
-import { getAxiosErrorMessage } from "@/lib/strapi";
+import { getAxiosErrorMessage, getAxiosErrorStatus } from "@/lib/strapi";
 import { NextResponse } from "next/server";
 
 function sanitizeCategoryIds(value) {
@@ -26,11 +26,14 @@ export async function GET(_request, { params }) {
   try {
     const { id } = await params;
     const blog = await fetchBlogById(id);
+    if (!blog) {
+      return NextResponse.json({ error: "Blog not found" }, { status: 404 });
+    }
     return NextResponse.json({ data: blog });
   } catch (error) {
     return NextResponse.json(
       { error: getAxiosErrorMessage(error, "Failed to fetch blog") },
-      { status: 500 },
+      { status: getAxiosErrorStatus(error) },
     );
   }
 }
@@ -53,7 +56,7 @@ export async function PUT(request, { params }) {
   } catch (error) {
     return NextResponse.json(
       { error: getAxiosErrorMessage(error, "Failed to update blog") },
-      { status: 500 },
+      { status: getAxiosErrorStatus(error) },
     );
   }
 }
@@ -61,12 +64,16 @@ export async function PUT(request, { params }) {
 export async function DELETE(_request, { params }) {
   try {
     const { id } = await params;
+    const blog = await fetchBlogById(id);
+    if (!blog) {
+      return NextResponse.json({ error: "Blog not found" }, { status: 404 });
+    }
     await deleteBlog(id);
     return NextResponse.json({ success: true });
   } catch (error) {
     return NextResponse.json(
       { error: getAxiosErrorMessage(error, "Failed to delete blog") },
-      { status: 500 },
+      { status: getAxiosErrorStatus(error) },
     );
   }
 }

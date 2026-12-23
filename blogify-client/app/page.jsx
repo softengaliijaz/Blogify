@@ -3,6 +3,8 @@ import Link from "next/link";
 import Blogs from "./components/blogs/Blogs";
 import Categories from "./components/categories/Categories";
 
+export const dynamic = "force-dynamic";
+
 export default async function Home({ searchParams }) {
   const { category } = (await searchParams) || {};
   const [categories, blogs] = await Promise.all([

@@ -1,9 +1,6 @@
 ﻿import Category from "./Category";
 
 const Categories = ({ categories, activeCategory }) => {
-  console.log("categories=========", categories);
-  console.log("activeCategory=========", activeCategory);
-  console.log("categories.data values=======", categories?.data);
   return (
     <div className="w-full overflow-x-auto pb-4">
       <div className="flex gap-3 w-max">

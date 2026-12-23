@@ -29,3 +29,11 @@ export function getAxiosErrorMessage(error, fallback = "Request failed") {
 
   return fallback;
 }
+
+export function getAxiosErrorStatus(error, fallback = 500) {
+  if (axios.isAxiosError(error) && error.response?.status) {
+    return error.response.status;
+  }
+
+  return fallback;
+}

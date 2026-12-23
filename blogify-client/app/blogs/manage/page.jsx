@@ -1,6 +1,8 @@
 ﻿import { fetchBlogs } from "@/lib/blog-api";
 import Link from "next/link";
 
+export const dynamic = "force-dynamic";
+
 const ManageBlogsPage = async () => {
   const blogs = await fetchBlogs();
 

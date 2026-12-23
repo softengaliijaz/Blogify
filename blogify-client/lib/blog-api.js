@@ -1,4 +1,5 @@
-﻿import { strapiClient } from "./strapi";
+﻿import axios from "axios";
+import { strapiClient } from "./strapi";
 
 function buildBlogMutationData(payload) {
   const categoryIds = Array.isArray(payload.categoryIds)
@@ -31,8 +32,13 @@ export async function fetchBlogs(categoryDocumentId) {
 }
 
 export async function fetchBlogById(id) {
-  const { data } = await strapiClient.get(`/api/blogs/${id}?populate=*`);
-  return data.data;
+  try {
+    const { data } = await strapiClient.get(`/api/blogs/${id}?populate=*`);
+    return data.data;
+  } catch (error) {
+    if (axios.isAxiosError(error) && error.response?.status === 404) return null;
+    throw error;
+  }
 }
 
 export async function createBlog(payload) {

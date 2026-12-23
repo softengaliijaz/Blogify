@@ -1,5 +1,5 @@
 ﻿import { createBlog, fetchBlogs } from "@/lib/blog-api";
-import { getAxiosErrorMessage } from "@/lib/strapi";
+import { getAxiosErrorMessage, getAxiosErrorStatus } from "@/lib/strapi";
 import { NextResponse } from "next/server";
 
 function sanitizeCategoryIds(value) {
@@ -35,7 +35,7 @@ export async function GET(request) {
   } catch (error) {
     return NextResponse.json(
       { error: getAxiosErrorMessage(error, "Failed to fetch blogs") },
-      { status: 500 },
+      { status: getAxiosErrorStatus(error) },
     );
   }
 }
@@ -57,7 +57,7 @@ export async function POST(request) {
   } catch (error) {
     return NextResponse.json(
       { error: getAxiosErrorMessage(error, "Failed to create blog") },
-      { status: 500 },
+      { status: getAxiosErrorStatus(error) },
     );
   }
 }

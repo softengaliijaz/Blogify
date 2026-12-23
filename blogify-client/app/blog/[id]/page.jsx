@@ -1,24 +1,13 @@
 ﻿import { fetchBlogById } from "@/lib/blog-api";
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 
 const BlogPage = async ({ params }) => {
   const { id } = await params;
   const blogData = await fetchBlogById(id);
 
-  if (!blogData) {
-    return (
-      <div className="mx-auto max-w-4xl px-4 py-12 text-center">
-        <h1 className="text-3xl font-bold text-zinc-900">Blog not found</h1>
-        <Link
-          href="/"
-          className="mt-6 inline-block text-sm font-medium text-blue-600 hover:underline"
-        >
-          Back to home
-        </Link>
-      </div>
-    );
-  }
+  if (!blogData) notFound();
 
   const description = blogData?.description?.trim() || "";
 

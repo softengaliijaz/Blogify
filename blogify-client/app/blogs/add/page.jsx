@@ -2,6 +2,8 @@
 import Link from "next/link";
 import BlogForm from "@/app/components/blogs/BlogForm";
 
+export const dynamic = "force-dynamic";
+
 const AddBlogPage = async () => {
   const categories = await fetchCategories();
 
